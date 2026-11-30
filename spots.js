@@ -150,5 +150,29 @@ const spots = [
     image: "theflags-santos-guardiola.JPG",
     description: "A must-visit scenic viewpoint in Santos Guardiola where both sides of the island can be seen from a single breathtaking vantage point. Featuring a striking display of flags and a dedicated lookout area, it's the ultimate roadside stop for locals and travelers looking to stretch their legs, soak in the panoramic island views, and snap unforgettable photos.",
     directions: "https://www.google.com/maps/dir/?api=1&destination=16.3923,-86.3950"
+  },
+  {
+    id: 11,
+    name: "Oak Ridge Point Field (Parque Recreativo)",
+    category: "spot",
+    featured: false,
+    active: true,
+    lat: 16.3882,
+    lng: -86.3561,
+    image: "oakridge-field.JPG",
+    description: "Tucked out on Oak Ridge Point, this local community court and recreation spot is where island players and neighbors gather for casual and competitive volleyball matches. A great stop to catch the energy of local East End sports or jump into a game.",
+    directions: "https://www.google.com/maps/dir/?api=1&destination=16.3882,-86.3561"
+  },
+  {
+    id: 12,
+    name: "Oak Ridge Point Beach",
+    category: "beach",
+    featured: false,
+    active: true,
+    lat: 16.3878,
+    lng: -86.3559,
+    image: "oak-ridge-point.JPG",
+    description: "A laid-back, family-friendly cove tucked right on Oak Ridge Point with calm, shallow turquoise water, shaded trees, and a small waterfront playground. An easy local hangout spot for a quiet swim, relaxing by the shore, or letting the kids play away from the busy resort crowds.",
+    directions: "https://www.google.com/maps/dir/?api=1&destination=16.3878,-86.3559"
   }
 ];
