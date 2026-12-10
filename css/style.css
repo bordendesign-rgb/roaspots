@@ -6,6 +6,13 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+html.modal-open,
+body.modal-open {
+  overflow: hidden;
+  height: 100%;
+  touch-action: none;
+}
+
 body {
   background-color: #f8fafc;
   color: #1e293b;
@@ -19,6 +26,8 @@ body {
   border-bottom: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .brand-container {
@@ -38,6 +47,175 @@ body {
   font-size: 1.25rem;
   font-weight: 700;
   color: #0284c7;
+}
+
+/* Top-Right About Us Button */
+.btn-about {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  border-radius: 20px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-about:hover {
+  background: #bae6fd;
+}
+
+.btn-about:active {
+  transform: scale(0.96);
+  background: #0284c7;
+  color: #ffffff;
+}
+
+/* About Us Modal */
+.about-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 10000;
+  overscroll-behavior: contain;
+}
+
+.about-modal-overlay.open {
+  display: flex;
+}
+
+.about-modal {
+  background: #ffffff;
+  color: #1e293b;
+  width: 100%;
+  max-width: 440px;
+  max-height: 85vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
+  border-top: 4px solid #f59e0b;
+}
+
+.about-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.about-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.about-modal-title-wrap img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.about-modal-title-wrap h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0284c7;
+}
+
+.btn-close-about {
+  background: #f1f5f9;
+  border: none;
+  color: #475569;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-close-about:active {
+  background: #e2e8f0;
+}
+
+.about-section {
+  margin-bottom: 0.95rem;
+}
+
+.about-section h3 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0369a1;
+  margin-bottom: 0.3rem;
+}
+
+.about-section p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.about-footer {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.about-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: #25d366;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(37, 211, 102, 0.25);
+}
+
+.about-cta-btn:active {
+  background-color: #1da851;
+}
+
+.about-contact-note {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.about-contact-note a {
+  color: #0284c7;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.about-contact-note a:hover {
+  text-decoration: underline;
 }
 
 /* Search Bar Styling */

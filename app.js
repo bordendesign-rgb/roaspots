@@ -114,7 +114,8 @@ function renderSpots() {
       if (spot.phone) {
         const rawDigits = spot.phone.replace(/\D/g, '');
         contactHTML += `<a href="tel:+${rawDigits}" class="contact-link btn-call">📞 Call</a>`;
-        contactHTML += `<a href="https://wa.me/${rawDigits}" target="_blank" rel="noopener noreferrer" class="contact-link btn-whatsapp">💬 WhatsApp</a>`;
+        const waMessage = encodeURIComponent(`Hi ${spot.name}! I found you on RoaSpots.`);
+        contactHTML += `<a href="https://wa.me/${rawDigits}?text=${waMessage}" target="_blank" rel="noopener noreferrer" class="contact-link btn-whatsapp">💬 WhatsApp</a>`;
       }
       if (spot.facebook) {
         contactHTML += `<a href="${spot.facebook}" target="_blank" rel="noopener noreferrer" class="contact-link btn-social btn-facebook">📘 Facebook</a>`;
@@ -178,9 +179,40 @@ function focusSpot(id) {
   }
 }
 
-// Event Listeners for Filters and Search
+// Event Listeners for Filters, Search, About Modal, and Install Banner
 document.addEventListener('DOMContentLoaded', () => {
   renderSpots();
+
+  // About Us Modal Handler
+  const btnOpenAbout = document.getElementById('btnOpenAbout');
+  const btnCloseAbout = document.getElementById('btnCloseAbout');
+  const aboutModal = document.getElementById('aboutModal');
+
+  if (btnOpenAbout && aboutModal) {
+    btnOpenAbout.addEventListener('click', () => {
+      aboutModal.classList.add('open');
+    });
+  }
+
+  if (btnCloseAbout && aboutModal) {
+    btnCloseAbout.addEventListener('click', () => {
+      aboutModal.classList.remove('open');
+    });
+  }
+
+  if (aboutModal) {
+    aboutModal.addEventListener('click', (e) => {
+      if (e.target === aboutModal) {
+        aboutModal.classList.remove('open');
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && aboutModal && aboutModal.classList.contains('open')) {
+      aboutModal.classList.remove('open');
+    }
+  });
 
   // Category filter buttons
   const filterButtons = document.querySelectorAll('.filter-btn');

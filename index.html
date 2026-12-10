@@ -70,7 +70,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   
   <!-- Your CSS stylesheet inside the css folder -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -79,7 +79,50 @@
       <img src="logo.png" alt="RoaSpots Logo" class="app-logo">
       <h1>RoaSpots</h1>
     </div>
+    <button type="button" id="btnOpenAbout" class="btn-about" aria-haspopup="dialog" aria-controls="aboutModal" onclick="document.getElementById('aboutModal').classList.add('open'); document.documentElement.classList.add('modal-open'); document.body.classList.add('modal-open');">
+      About Us
+    </button>
   </header>
+
+  <!-- About Us Modal -->
+  <div id="aboutModal" class="about-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" onclick="if(event.target === this) { this.classList.remove('open'); document.documentElement.classList.remove('modal-open'); document.body.classList.remove('modal-open'); }">
+    <div class="about-modal">
+      <div class="about-modal-header">
+        <div class="about-modal-title-wrap">
+          <img src="logo.png" alt="RoaSpots">
+          <h2 id="aboutModalTitle">About RoaSpots</h2>
+        </div>
+        <button type="button" id="btnCloseAbout" class="btn-close-about" aria-label="Close About Us" onclick="document.getElementById('aboutModal').classList.remove('open'); document.documentElement.classList.remove('modal-open'); document.body.classList.remove('modal-open');">×</button>
+      </div>
+
+      <div class="about-section">
+        <h3>Who We Are</h3>
+        <p>RoaSpots is a mobile-first island explorer directory built right here for Roatán, Bay Islands. We connect visitors, cruise guests, and locals directly with the people and places that make the island special.</p>
+      </div>
+
+      <div class="about-section">
+        <h3>What We Do</h3>
+        <p>Instead of digging through scattered social pages or outdated listings, RoaSpots puts beaches, boat charters, local restaurants, hidden spots, and trusted island services on one interactive map—complete with 1-tap WhatsApp, direct calling, social links, and GPS directions.</p>
+      </div>
+
+      <div class="about-section">
+        <h3>Our Goal</h3>
+        <p>Our goal is to make exploring Roatán effortless for travelers while giving local businesses—from West Bay to the East End—an affordable, direct way to get discovered without middlemen or booking commissions.</p>
+      </div>
+
+      <div class="about-footer">
+        <a href="https://wa.me/50493400993?text=Hi%2C%20I%20would%20like%20to%20learn%20more%20about%20listing%20my%20business%20on%20RoaSpots!" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="about-cta-btn">
+          List Your Business on WhatsApp
+        </a>
+        <div class="about-contact-note">
+          Questions or feedback? Email <a href="mailto:roaspots@gmail.com">roaspots@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Search Bar Container -->
   <div class="search-container">
@@ -132,17 +175,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   
   <!-- Your JS files in root with cache-busting versioning -->
-  <script src="spots.js?v=2"></script>
-  <script src="app.js?v=2"></script>
-
-  <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js')
-        .then(reg => console.log('Service Worker registered!', reg))
-        .catch(err => console.error('Service Worker registration failed:', err));
-    });
-  }
-  </script>
+  <script src="spots.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
