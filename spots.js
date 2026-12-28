@@ -84,7 +84,7 @@ const spots = [
     image: "seaside-breeze.png",
     description: "Serving up authentic island-style dishes alongside classic burgers, wings, baleadas, and freshly made pastelitos right by the coast.",
     phone: "(504) 3283-9482",
-    phoneLink: "tel:+50432839482",
+    phoneLink: "tel:+50433828294",
     whatsapp: "https://wa.me/50432839482",
     directions: "https://www.google.com/maps/dir/?api=1&destination=16.3870,-86.3700",
     facebook: "",
